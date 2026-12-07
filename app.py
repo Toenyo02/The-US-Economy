@@ -1,51 +1,70 @@
 
 import streamlit as st
-import pandas as pd
-import plotly.express as px
 
 st.set_page_config(
-    page_title="U.S. Economic Dashboard",
+    page_title="The U.S. Economy",
     page_icon="📊",
     layout="wide"
 )
 
-st.title("U.S. Economic Dashboard")
-st.markdown("Macroeconomic and Financial Markets Analysis")
+def overview():
+    st.title("The U.S. Economy")
+    st.subheader("Macroeconomic and Financial Analysis")
+    st.caption("ECO 3630 | Fall 2026 | Final Group Project")
 
-# Sidebar navigation
-page = st.sidebar.radio(
-    "Navigation",
-    ["Overview", "GDP", "Inflation",
-     "Labor Market", "Financial Markets"]
-)
+    st.markdown("""
+    This project analyzes the U.S. economy through
+    four major areas:
 
-if page == "Overview":
-    st.header("Economic Overview")
+    - GDP and Economic Growth
+    - Inflation and Consumer Behavior
+    - Labor Market
+    - Financial Markets
 
-    col1, col2, col3, col4 = st.columns(4)
+    Select a section from the sidebar to explore
+    our economic research and visualizations.
+    """)
 
-    col1.metric("GDP Growth", "2.8%")
-    col2.metric("Inflation", "2.7%")
-    col3.metric("Unemployment", "4.2%")
-    col4.metric("Interest Rate", "4.25%")
+    col1, col2 = st.columns(2)
 
-    st.caption("Illustrative data for demonstration")
+    with col1:
+        st.info("GDP & Economic Growth")
+        st.info("Inflation & Consumer Analysis")
 
-    data = pd.DataFrame({
-        "Year": [2020, 2021, 2022, 2023, 2024],
-        "GDP Growth": [-2.2, 5.8, 1.9, 2.5, 2.8]
-    })
+    with col2:
+        st.info("Labor Market")
+        st.info("Financial Markets")
 
-    fig = px.line(
-        data,
-        x="Year",
-        y="GDP Growth",
-        title="GDP Growth Trend",
-        markers=True
+
+pages = [
+    st.Page(
+        overview,
+        title="Economic Overview",
+        icon="🏠",
+        default=True
+    ),
+    st.Page(
+        "gdp_eda.py",
+        title="GDP & Economic Growth",
+        icon="📈"
+    ),
+    st.Page(
+        "inflation_consumer_analyst.py",
+        title="Inflation & Consumer Analysis",
+        icon="🛒"
+    ),
+    st.Page(
+        "labor_market.py",
+        title="Labor Market",
+        icon="👥"
+    ),
+    st.Page(
+        "financial_markets_analyst.py",
+        title="Financial Markets",
+        icon="💹"
     )
+]
 
-    st.plotly_chart(fig, use_container_width=True)
+navigation = st.navigation(pages)
+navigation.run()
 
-else:
-    st.header(page)
-    st.info("Economic analysis will be added here.")
