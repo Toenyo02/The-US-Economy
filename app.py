@@ -3,14 +3,13 @@ import streamlit as st
 
 st.set_page_config(
     page_title="The U.S. Economy",
-    page_icon="📊",
     layout="wide"
 )
 
 def overview():
     st.title("The U.S. Economy")
     st.subheader("Macroeconomic and Financial Analysis")
-    st.caption("ECO 3630 | Fall 2026 | Final Group Project")
+    st.caption("ECO 3630 | Fall 2026 | Final Group Project | Presented by Toe Htin Lin Nyo, Vincent Hadwin Tanujaya, Jungbeen (Estelle) Lee, Natalia Singh")
 
     st.write(
         "This interactive dashboard examines the performance "
