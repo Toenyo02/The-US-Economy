@@ -1,32 +1,6 @@
 # -*- coding: utf-8 -*-
 """GDP-EDA
 
-Original file is located at
-    https://colab.research.google.com/drive/15F28QyGzcLmxLoUFd9wcq56rGFzBbQnX
-
-## **U.S. GDP and the business cycle**
----
-
-
-**Research question**. How fast has U.S. real GDP grown since 2000, and how does growth differ across expansion and recession quarters?
-
-**The notebook follows the workflow from Empirical Exercise 2:** inspect the FRED data, calculate percentage changes, reshape the data, summarize groups, and plot the distributions. In the dashboard, industrial production and consumer sentiment add context to the GDP results.
-
-**Notes:**
-
-Run in Jupyter or Google Colab. Run all cells in order. The default uses a built-in FRED snapshot so your numbers match the presentation. Set use_snapshot = False to download updated data. The snapshot supports a starting year of 2000 or later.
-
-| Series | Source and units |
-| --- | --- |
-| [GDPC1](https://fred.stlouisfed.org/series/GDPC1) | BEA real GDP, billions of chained 2017 dollars at a seasonally adjusted annual rate |
-| [GDP](https://fred.stlouisfed.org/series/GDP) | BEA nominal GDP, billions of current dollars at a seasonally adjusted annual rate |
-| [USRECQ](https://fred.stlouisfed.org/series/USRECQ) | St. Louis Fed recession indicator based on NBER turning points, 1 = recession and 0 = expansion |
-| [INDPRO](https://fred.stlouisfed.org/series/INDPRO) | Federal Reserve industrial production, monthly seasonally adjusted index, 2017 = 100 |
-| [UMCSENT](https://fred.stlouisfed.org/series/UMCSENT) | Surveys of Consumers, University of Michigan, Consumer Sentiment ©, monthly index, 1966 Q1 = 100, not seasonally adjusted |
-
----
-
-## **Data Loading and Import**
 
 _Methodology:_
 
