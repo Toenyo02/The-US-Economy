@@ -40,6 +40,7 @@ from io import StringIO
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import streamlit as st
 from IPython.display import display
 
 start_year = 2000
