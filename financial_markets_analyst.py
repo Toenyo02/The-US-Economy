@@ -12,6 +12,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import streamlit as st
+st.title("U.S. Financial Markets Analysis")
+st.caption("Source: Federal Reserve Economic Data (FRED)")
 
 from fredapi import Fred
 from getpass import getpass
@@ -19,10 +21,10 @@ from datetime import datetime, timezone
 
 sns.set_theme(style="whitegrid")
 
-api_key = getpass("Enter your FRED API key: ")
+api_key = st.secrets["FRED_API_KEY"]
 fred = Fred(api_key=api_key)
 
-print("FRED connection configured.")
+st.success("FRED connection configured.")
 
 # Date range: approximately the last two years
 today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
@@ -54,7 +56,7 @@ def download_fred(series_dict):
         )
 
         data[name] = pd.to_numeric(s, errors="coerce")
-        print(f"Downloaded {series_id}")
+        st.caption(f"Downloaded {series_id}")
 
     return pd.DataFrame(data).sort_index()
 
@@ -67,21 +69,21 @@ daily["10Y-2Y Spread"] = (
     - daily["2-Year Treasury"]
 )
 
-print("\nDaily data shape:", daily.shape)
-print("Monthly data shape:", monthly.shape)
+st.write("Daily data shape:", daily.shape)
+st.write("Monthly data shape:", monthly.shape)
 
-display(daily.tail())
+st.dataframe(daily.tail())
 
-print("Shape:", daily.shape)
+st.write("Shape:", daily.shape)
 
-print("\nMissing values:")
-print(daily.isna().sum())
+st.subheader("Missing Values")
+st.dataframe(daily.isna().sum())
 
-print("\nData types:")
-print(daily.dtypes)
+st.subheader("Data Types")
+st.dataframe(daily.dtypes.astype(str))
 
-print("\nLatest non-missing observation:")
-print(daily.apply(lambda s: s.last_valid_index()))
+st.subheader("Latest Observations")
+st.dataframe(daily.apply(lambda s: s.last_valid_index()))
 
 def weekly_summary(df, percentage_columns):
     rows = []
@@ -145,7 +147,7 @@ rate_columns = [
 
 summary = weekly_summary(daily, rate_columns)
 
-display(summary)
+st.dataframe(summary)
 
 metadata_rows = []
 
@@ -162,10 +164,9 @@ for series_id, name in daily_ids.items():
 
 metadata = pd.DataFrame(metadata_rows)
 
-display(metadata)
+st.dataframe(metadata)
 
-print("U.S. FINANCIAL MARKETS — WEEKLY REPORT")
-print("-------------------------------------")
+st.header("U.S. Financial Markets — Weekly Report")
 
 # Treasury and interest rate movements
 for name in [
@@ -176,23 +177,24 @@ for name in [
 ]:
     row = summary.loc[name]
 
-    print(
-    f"{name}: {row['Latest Value']:.2f}% "
-    f"({row['Weekly Change'] * 100:+.1f} bps) "
-    f"| As of {row['Latest Date']}"
-)
+    st.write(
+        f"{name}: {row['Latest Value']:.2f}% "
+        f"({row['Weekly Change'] * 100:+.1f} bps) "
+        f"| As of {row['Latest Date']}"
+    )
 
 # Equity market performance
 sp_change = summary.loc["S&P 500", "Weekly Change"]
 
-print(f"\nS&P 500 weekly change: {sp_change:+.2f}%")
+st.write(f"S&P 500 weekly change: {sp_change:+.2f}%")
 
 # Market volatility
 vix_level = summary.loc["VIX", "Latest Value"]
 vix_change = summary.loc["VIX", "Weekly Change"]
 
-print(f"VIX level: {vix_level:.2f}")
-print(f"VIX weekly change: {vix_change:+.2f}%")
+st.write(f"VIX level: {vix_level:.2f}")
+
+st.write(f"VIX weekly change: {vix_change:+.2f}%")
 
 
 
@@ -435,29 +437,32 @@ latest = daily.ffill().iloc[-1]
 spread_value = latest["10Y-2Y Spread"]
 vix_value = latest["VIX"]
 
-print("FINANCIAL MARKETS — SIGNAL SUMMARY")
-print("-----------------------------------")
+st.header("Financial Markets — Signal Summary")
 
 # Yield curve
 if spread_value < 0:
-    print("Yield Curve: Inverted")
-    print("Interpretation: Historical recession warning signal.")
+    st.warning("Yield Curve: Inverted")
+    st.write("Interpretation: Historical recession warning signal.")
 else:
-    print("Yield Curve: Positive 10Y-2Y spread")
-    print("Interpretation: No current inversion on this measure.")
-
+    st.success("Yield Curve: Positive 10Y-2Y spread")
+    st.write("Interpretation: No current inversion on this measure.")
+    
 # Volatility
 if vix_value >= 30:
-    print("\nVolatility: Elevated")
+    st.warning("Volatility: Elevated")
 elif vix_value >= 20:
-    print("\nVolatility: Moderately elevated")
+    st.warning("Volatility: Moderately elevated")
 else:
-    print("\nVolatility: Below the 20 reference level")
+    st.info("Volatility: Below the 20 reference level")
+    
 
-# S&P 500 week-over-week performance
+# S&P 500 weekly performance
 sp_week = summary.loc["S&P 500", "Weekly Change"]
+st.metric(
+    "S&P 500 Weekly Change",
+    f"{sp_week:+.2f}%"
+)
 
-print(f"\nS&P 500 weekly change: {sp_week:+.2f}%")
 # Changes in interest rates
 two_year_change = summary.loc[
     "2-Year Treasury", "Weekly Change"
@@ -471,23 +476,27 @@ spread_change = summary.loc[
     "10Y-2Y Spread", "Weekly Change"
 ]
 
-print("\nYIELD CURVE ANALYSIS")
-print("--------------------")
+st.header("Yield Curve Analysis")
 
 if pd.isna(spread_change):
-    print("Insufficient data for weekly comparison.")
+    st.write("Insufficient data for weekly comparison.")
 
 elif spread_change > 0:
-    print("The 10Y-2Y yield spread widened this week.")
+    st.write("The 10Y-2Y yield spread widened this week.")
 
 elif spread_change < 0:
-    print("The 10Y-2Y yield spread narrowed this week.")
+    st.write("The 10Y-2Y yield spread narrowed this week.")
 
 else:
-    print("The 10Y-2Y yield spread was unchanged.")
+    st.write("The 10Y-2Y yield spread was unchanged.")
 
-print(f"2-Year yield change: {two_year_change * 100:+.1f} bps")
-print(f"10-Year yield change: {ten_year_change * 100:+.1f} bps")
+st.write(
+    f"2-Year yield change: {two_year_change * 100:+.1f} bps"
+)
+
+st.write(
+    f"10-Year yield change: {ten_year_change * 100:+.1f} bps"
+)
 
 # Historical information set
 as_of_date = "2024-12-31"
@@ -497,4 +506,4 @@ historical_fed = fred.get_series_as_of_date(
     as_of_date
 )
 
-print(historical_fed.tail())
+st.dataframe(historical_fed.tail())
