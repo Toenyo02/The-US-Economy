@@ -139,11 +139,6 @@ st.dataframe(
     analysis[columns[:-1]].describe().round(2)
 )
 
-
-"""## **Reshape, summarize, and compare**
-As in class, reset_index().melt() stacks the two YoY growth columns into a long table for Seaborn. For the recession comparison, groupby().agg() calculates each phase's sample size, mean, median, and standard deviation. The boxplot shows the middle half of the distribution and keeps unusually large observations visible.
-"""
-
 long = (
     analysis[["real_yoy_pct", "industrial_yoy_pct"]]
     .rename(columns={"real_yoy_pct": "Real GDP", "industrial_yoy_pct": "Industrial production"})
@@ -166,7 +161,7 @@ st.dataframe(growth_summary.round(2))
 
 """## **National economic scorecard and dashboard**
 
-The scorecard puts the latest GDP level, annualized growth, and YoY growth above the charts. Recession shading marks quarters flagged by USRECQ. Industrial production covers a narrower part of the economy than GDP. The sentiment chart reports survey index points.
+The score card puts the latest GDP level, annualized growth, and YoY growth above the charts. Recession shading marks quarters flagged by USRECQ. Industrial production covers a narrower part of the economy than GDP. The sentiment chart reports survey index points.
 """
 
 latest = analysis.iloc[-1]
