@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Labor Market
-
-Original file is located at
-    https://colab.research.google.com/drive/1KqK3uK0qC0eiyfIE3dzQjGh5Mh2fvEK6
-"""
+"""Labor Market"""
 
 # Imports
 import streamlit as st
