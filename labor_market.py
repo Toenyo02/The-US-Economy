@@ -7,9 +7,6 @@ Original file is located at
     https://colab.research.google.com/drive/1KqK3uK0qC0eiyfIE3dzQjGh5Mh2fvEK6
 """
 
-# Install package
-!pip install fredapi
-
 # Imports
 from fredapi import Fred
 import pandas as pd
