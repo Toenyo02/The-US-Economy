@@ -39,19 +39,20 @@ labor_data = {}
 
 for name, code in series.items():
 
- st.caption(f"Downloading {name} ({code})")
+    st.caption(f"Downloading {name} ({code})")
 
-  s = fred.get_series(
-      code,
-      observation_start="2015-01-01"
-  )
-  s.index = pd.to_datetime(s.index)
+    s = fred.get_series(
+        code,
+        observation_start="2015-01-01"
+    )
 
-  if code in ["ICSA", "CCSA"]:
-    s = s.resample("MS").mean()
+    s.index = pd.to_datetime(s.index)
 
-  labor_data[name] = s
+    if code in ["ICSA", "CCSA"]:
+        s = s.resample("MS").mean()
 
+    labor_data[name] = s
+    
 # Create DataFrame
 
 df = pd.concat(labor_data, axis=1)
@@ -103,36 +104,43 @@ st.divider()
 
 # Create Interpretation column
 
-def interpret (row):
+# Create Interpretation column
 
-  indicator = row.name
-  change = row["Change"]
+def interpret(row):
 
-  if indicator in ["Unemployment_Rate",
-                   "Initial_Claims",
-                   "Continuing_Claims"]:
+    indicator = row.name
+    change = row["Change"]
 
-      if change < 0:
-        return "Improving"
-      elif change > 0:
-        return "Weakening"
-      else:
-        return "No Change"
+    if indicator in [
+        "Unemployment_Rate",
+        "Initial_Claims",
+        "Continuing_Claims"
+    ]:
 
-  else:
+        if change < 0:
+            return "Improving"
+        elif change > 0:
+            return "Weakening"
+        else:
+            return "No Change"
 
-    if change > 0:
-      return "Improving"
-    elif change < 0:
-      return "Weakening"
     else:
-      return "No Change"
+
+        if change > 0:
+            return "Improving"
+        elif change < 0:
+            return "Weakening"
+        else:
+            return "No Change"
 
 summary["Assessment"] = summary.apply(interpret, axis=1)
 
 st.header("Labor Market Assessment")
 
 st.dataframe(summary, use_container_width=True)
+
+axes[1,2].set_title("Labor Health Index")
+
 # Labor Market Dashboard
 
 import matplotlib.pyplot as plt
@@ -224,6 +232,8 @@ axes[1,2].axhline(
     color="red",
     linestyle="--"
 )
+
+axes[1,2].set_title("Labor Health Index")
 
 st.header("Labor Market Dashboard")
 
