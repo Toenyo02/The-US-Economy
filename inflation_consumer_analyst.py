@@ -250,6 +250,3 @@ latest = pd.DataFrame({
 )
 
 st.dataframe(latest.round(2))
-
-st.pyplot(plt.gcf())
-plt.close()
