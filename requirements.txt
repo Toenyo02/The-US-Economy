@@ -1,5 +1,5 @@
 
-streamlit
+streamlit>=1.36.0
 pandas
 numpy
 matplotlib
@@ -8,3 +8,6 @@ plotly
 fredapi
 yfinance
 requests
+scipy
+statsmodels
+ipython
