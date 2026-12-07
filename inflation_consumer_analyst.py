@@ -5,19 +5,22 @@ Original file is located at
     https://colab.research.google.com/drive/1fynQVWeQYanXXamYtTpSPwWtpAqLfX6d
 
 ## Inflation & Consumer Analyst
-"""
+
+import streamlit as st
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-import streamlit as st
 
 from fredapi import Fred
 from scipy import stats
 import statsmodels.api as sm
 
+st.title("Inflation & Consumer Analysis")
+st.caption("ECO 3630 | The U.S. Economy")
+
 #Connection with FRED
-fred = Fred(api_key='f3137583c8f1c0ca5ca6fca343b043da')
+fred = Fred(api_key=st.secrets["FRED_API_KEY"])
 
 cpi = fred.get_series('CPIAUCSL')
 core_cpi = fred.get_series('CPILFESL')
@@ -38,7 +41,7 @@ df = pd.DataFrame({
 })
 
 df = df.dropna()
-df.head()
+st.dataframe(df.head())
 
 df['CPI_YOY'] = df['CPI'].pct_change(12) * 100
 
@@ -56,10 +59,12 @@ df['Retail_YOY'] = (
 
 df = df.dropna()
 
-print(df[['CPI_YOY',
-          'CoreCPI_YOY',
-          'PCE_YOY',
-          'Retail_YOY']].tail())
+st.header("Latest Inflation and Consumer Data")
+
+st.dataframe(df[['CPI_YOY',
+                 'CoreCPI_YOY',
+                 'PCE_YOY',
+                 'Retail_YOY']].tail().round(2))
 
 #Inflation and FED Target
 
@@ -144,6 +149,8 @@ plt.close()
 
 #Stastistics
 
+st.header("Descriptive Statistics")
+
 stats_table = df[
     ['CPI_YOY',
      'CoreCPI_YOY',
@@ -151,36 +158,47 @@ stats_table = df[
      'Retail_YOY']
 ].describe()
 
-print(stats_table)
+st.dataframe(stats_table.round(2))
 
-df[
- ['CPI_YOY',
-  'CoreCPI_YOY',
-  'PCE_YOY',
-  'Retail_YOY']
+st.subheader("Median Growth Rates")
+
+median_table = df[
+    ['CPI_YOY',
+     'CoreCPI_YOY',
+     'PCE_YOY',
+     'Retail_YOY']
 ].median()
+
+st.dataframe(median_table.round(2))
 
 #Correlation Analysis
 
+st.header("Correlation Analysis")
+
 corr = df[
- ['CPI_YOY',
-  'Retail_YOY']
+    ['CPI_YOY',
+     'Retail_YOY']
 ].corr()
 
-print(corr)
+st.dataframe(corr.round(3))
+
+fig, ax = plt.subplots(figsize=(8, 5))
 
 sns.heatmap(
     corr,
     annot=True,
-    cmap="Blues"
+    cmap="Blues",
+    ax=ax
 )
 
-plt.title("Correlation Matrix")
+ax.set_title("Correlation Matrix")
 
-st.pyplot(plt.gcf())
-plt.close()
+st.pyplot(fig)
+plt.close(fig)
 
 #Regression Analysis
+
+st.header("Regression Analysis")
 
 X = df[
     ['CPI_YOY',
@@ -193,24 +211,44 @@ y = df['Retail_YOY']
 
 model = sm.OLS(y, X).fit()
 
-print(model.summary())
+st.text(str(model.summary()))
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "R-Squared",
+    f"{model.rsquared:.4f}"
+)
+
+col2.metric(
+    "Adjusted R-Squared",
+    f"{model.rsquared_adj:.4f}"
+)
+
+col3.metric(
+    "F-Statistic",
+    f"{model.fvalue:.2f}"
+)
+
+st.header("Latest Economic Indicators")
 
 latest = pd.DataFrame({
-    'Current Value':[
-
+    'Current Value': [
         df['CPI_YOY'].iloc[-1],
         df['CoreCPI_YOY'].iloc[-1],
         df['PCE_YOY'].iloc[-1],
         df['Retail_YOY'].iloc[-1]
-
     ]
 },
+    index=[
+        'CPI',
+        'Core CPI',
+        'PCE',
+        'Retail Growth'
+    ]
+)
 
-index=[
-    'CPI',
-    'Core CPI',
-    'PCE',
-    'Retail Growth'
-])
+st.dataframe(latest.round(2))
 
-latest
+st.pyplot(plt.gcf())
+plt.close()
