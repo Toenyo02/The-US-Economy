@@ -1,11 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Inflation & Consumer Analyst
-
-Original file is located at
-    https://colab.research.google.com/drive/1fynQVWeQYanXXamYtTpSPwWtpAqLfX6d
-
-## Inflation & Consumer Analysis
-"""
+"""Inflation & Consumer Analyst"""
 
 import streamlit as st
 import pandas as pd
