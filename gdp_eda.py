@@ -95,19 +95,6 @@ st.dataframe(
     levels.isna().sum().rename("missing")
 )
 
-"""## **Growth Calculation**
-
-In Empirical Exercise 2, pct_change() * 100 measured monthly employment growth. Here, each row is a quarter. Use pct_change(1) for growth from the previous quarter and pct_change(4) for the change from the same quarter last year.
-
-
-- QoQ: \(100 \times (GDP_t / GDP_{t-1} - 1)\)
-
-- YoY: \(100 \times (GDP_t / GDP_{t-4} - 1)\)
-
-- Annualized QoQ: \(100 \times ((1 + g)^4 - 1)\), where \(g\) is QoQ growth as a decimal. This expresses the pace if that quarter's growth repeated for four quarters.
-Use QoQ for the recession comparison and YoY to put GDP and industrial production growth on a comparable time basis. Keep sentiment in index points.
-"""
-
 quarterly_growth = levels["real_gdp"].pct_change(1, fill_method=None)
 
 growth = levels.copy()
