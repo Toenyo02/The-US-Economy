@@ -139,8 +139,6 @@ st.header("Labor Market Assessment")
 
 st.dataframe(summary, use_container_width=True)
 
-axes[1,2].set_title("Labor Health Index")
-
 # Labor Market Dashboard
 
 import matplotlib.pyplot as plt
