@@ -12,6 +12,7 @@ from fredapi import Fred
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import streamlit as st
 
 # Optional: make charts look better
 plt.style.use('seaborn-v0_8')
