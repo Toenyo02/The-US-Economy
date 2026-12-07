@@ -6,21 +6,24 @@ Original file is located at
 """
 
 # Imports
+import streamlit as st
 from fredapi import Fred
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-import streamlit as st
+
+st.title("U.S. Labor Market Analysis")
+st.caption("ECO 3630 | The U.S. Economy")
 
 # Optional: make charts look better
 plt.style.use('seaborn-v0_8')
 
-# FRED API Key
-API_KEY = "fefdfc456643f7457bfef003ba1b162b"
+# FRED API Connection
+API_KEY = st.secrets["FRED_API_KEY"]
 
 fred = Fred(api_key=API_KEY)
 
-print("Connected to FRED")
+st.success("Connected to FRED")
 
 # Labor Market Series
 
@@ -36,7 +39,7 @@ labor_data = {}
 
 for name, code in series.items():
 
-  print(f"Downloading {name} ({code})")
+ st.caption(f"Downloading {name} ({code})")
 
   s = fred.get_series(
       code,
@@ -61,17 +64,19 @@ df.index = pd.to_datetime(df.index)
 df = df.sort_index()
 
 # Display summary
-print ("\nDataFrame Shape:")
-print (df.shape)
+st.header("Labor Market Data Inspection")
 
-print ("\nColumns:")
-print (df.columns.tolist())
+st.subheader("DataFrame Shape")
+st.write(df.shape)
 
-print ("\nLatest Data:")
-display(df.tail())
+st.subheader("Columns")
+st.write(df.columns.tolist())
 
-print ("\nMissing Values:")
-display(df.isnull() .sum())
+st.subheader("Latest Data")
+st.dataframe(df.tail().round(2))
+
+st.subheader("Missing Values")
+st.dataframe(df.isnull().sum().rename("Missing Values"))
 
 # Labor Market Dashboard Summary
 
@@ -93,8 +98,8 @@ summary["Latest"] = summary["Latest"].round(2)
 summary["Previous"] = summary["Previous"].round(2)
 summary ["Change"] = summary ["Change"].round(2)
 
-print("LABOR MARKET SUMMARY")
-print("=" * 40)
+st.header("Labor Market Summary")
+st.divider()
 
 # Create Interpretation column
 
@@ -125,11 +130,9 @@ def interpret (row):
 
 summary["Assessment"] = summary.apply(interpret, axis=1)
 
-print("\nLABOR MARKET ASSESSMENT")
-print("=" * 40)
+st.header("Labor Market Assessment")
 
-display(summary)
-
+st.dataframe(summary, use_container_width=True)
 # Labor Market Dashboard
 
 import matplotlib.pyplot as plt
@@ -143,6 +146,26 @@ df["Labor_Health_Index"] = (
     + z["Job_Openings"]
     - z["Unemployment_Rate"]
     - z["Initial_Claims"]
+)
+
+st.header("Labor Health Index")
+
+health_index = df["Labor_Health_Index"].dropna()
+
+st.metric(
+    "Latest Labor Health Index",
+    f"{health_index.iloc[-1]:.2f}"
+)
+
+st.caption(
+    f"Latest complete observation: "
+    f"{health_index.index[-1]:%B %Y}"
+)
+
+st.subheader("Labor Health Index Statistics")
+
+st.dataframe(
+    health_index.describe().round(2)
 )
 
 # Create dashboard
@@ -202,6 +225,9 @@ axes[1,2].axhline(
     linestyle="--"
 )
 
+st.header("Labor Market Dashboard")
+
 plt.tight_layout()
-st.pyplot(plt.gcf())
-plt.close()
+
+st.pyplot(fig)
+plt.close(fig)
