@@ -4,7 +4,7 @@
 Original file is located at
     https://colab.research.google.com/drive/1fynQVWeQYanXXamYtTpSPwWtpAqLfX6d
 
-## Inflation & Consumer Analyst
+## Inflation & Consumer Analysis
 
 import streamlit as st
 import pandas as pd
