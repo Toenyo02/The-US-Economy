@@ -63,13 +63,6 @@ st.dataframe(raw["GDP"].tail(3))
 st.subheader("Data Types")
 st.dataframe(raw["GDP"].dtypes.astype(str))
 
-"""## **Align the dates and check for gaps**
-
-Each GDP row represents one quarter. The industrial production and sentiment rows start as months. Group them by quarter and take the mean of the three monthly observations. If a month is missing, keep the quarter blank for that series. January through March belong to Q1.
-
-The working table begins one year before the analysis window. Reindexing puts any missing quarter back on the calendar, so pct_change(4) will always refer to the same quarter one year earlier. Keep missing observations as NaN.
-"""
-
 levels = raw["GDP"].rename(columns={
     "GDPC1": "real_gdp", "GDP": "nominal_gdp", "USRECQ": "recession"
 }).copy()
