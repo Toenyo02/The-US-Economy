@@ -54,6 +54,65 @@ df['Retail_YOY'] = (
 
 df = df.dropna()
 
+
+# Inflation & Consumer Summary
+
+st.header("Inflation & Consumer Summary")
+
+# Latest reporting period
+latest_date = df.index[-1]
+
+st.caption(
+    f"Latest common observation: {latest_date:%B %Y} | "
+    f"Q{latest_date.quarter} {latest_date.year} | "
+    "Source: FRED"
+)
+
+# Latest and previous observations
+current = df.iloc[-1]
+previous = df.iloc[-2]
+
+# Calculate changes
+change = current - previous
+
+# Create KPI cards
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric(
+    "Headline CPI",
+    f"{current['CPI_YOY']:.2f}%",
+    f"{change['CPI_YOY']:+.2f} pp",
+    delta_color="inverse"
+)
+
+col2.metric(
+    "Core CPI",
+    f"{current['CoreCPI_YOY']:.2f}%",
+    f"{change['CoreCPI_YOY']:+.2f} pp",
+    delta_color="inverse"
+)
+
+col3.metric(
+    "PCE Inflation",
+    f"{current['PCE_YOY']:.2f}%",
+    f"{change['PCE_YOY']:+.2f} pp",
+    delta_color="inverse"
+)
+
+col4.metric(
+    "Retail Sales Growth",
+    f"{current['Retail_YOY']:.2f}%",
+    f"{change['Retail_YOY']:+.2f} pp"
+)
+
+st.caption(
+    "All indicators represent year-over-year growth. "
+    "Changes are measured in percentage points (pp) "
+    "relative to the previous available observation."
+)
+
+st.divider()
+
 st.header("Latest Inflation and Consumer Data")
 
 st.dataframe(df[['CPI_YOY',
