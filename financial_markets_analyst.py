@@ -141,7 +141,88 @@ rate_columns = [
 
 summary = weekly_summary(daily, rate_columns)
 
-st.dataframe(summary)
+
+# Financial Markets Summary
+
+st.header("Financial Markets Summary")
+
+# Latest reporting period
+latest_date = pd.Timestamp(
+    summary["Latest Date"].max()
+)
+
+st.caption(
+    f"Latest available data: {latest_date:%B %d, %Y} | "
+    f"Q{latest_date.quarter} {latest_date.year} | "
+    "Source: FRED"
+)
+
+# First row of KPI cards
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Fed Funds Rate",
+    f"{summary.loc['Fed Funds Rate', 'Latest Value']:.2f}%",
+    f"{summary.loc['Fed Funds Rate', 'Weekly Change'] * 100:+.1f} bps",
+    delta_color="off"
+)
+
+col2.metric(
+    "2-Year Treasury",
+    f"{summary.loc['2-Year Treasury', 'Latest Value']:.2f}%",
+    f"{summary.loc['2-Year Treasury', 'Weekly Change'] * 100:+.1f} bps",
+    delta_color="off"
+)
+
+col3.metric(
+    "10-Year Treasury",
+    f"{summary.loc['10-Year Treasury', 'Latest Value']:.2f}%",
+    f"{summary.loc['10-Year Treasury', 'Weekly Change'] * 100:+.1f} bps",
+    delta_color="off"
+)
+
+# Second row of KPI cards
+col4, col5, col6 = st.columns(3)
+
+col4.metric(
+    "10Y-2Y Yield Spread",
+    f"{summary.loc['10Y-2Y Spread', 'Latest Value'] * 100:.0f} bps",
+    f"{summary.loc['10Y-2Y Spread', 'Weekly Change'] * 100:+.1f} bps",
+    delta_color="off"
+)
+
+col5.metric(
+    "S&P 500",
+    f"{summary.loc['S&P 500', 'Latest Value']:,.2f}",
+    f"{summary.loc['S&P 500', 'Weekly Change']:+.2f}%"
+)
+
+col6.metric(
+    "VIX",
+    f"{summary.loc['VIX', 'Latest Value']:.2f}",
+    f"{summary.loc['VIX', 'Weekly Change']:+.2f}%",
+    delta_color="inverse"
+)
+
+st.caption(
+    "Weekly changes are calculated using the latest "
+    "available observation and the observation on or "
+    "before seven calendar days earlier. "
+    "Reporting dates may vary by indicator."
+)
+
+st.divider()
+
+# Detailed weekly comparison
+st.subheader("Weekly Financial Market Data")
+
+st.dataframe(
+    summary,
+    use_container_width=True
+)
+
+st.divider()
+
 
 metadata_rows = []
 
