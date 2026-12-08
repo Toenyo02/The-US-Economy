@@ -95,10 +95,47 @@ summary["Latest"] = summary["Latest"].round(2)
 summary["Previous"] = summary["Previous"].round(2)
 summary ["Change"] = summary ["Change"].round(2)
 
-st.header("Labor Market Summary")
-st.divider()
 
-# Create Interpretation column
+st.header("Labor Market Summary")
+
+col1, col2, col3, col4, col5 = st.columns(5)
+
+col1.metric(
+    "Unemployment Rate",
+    f"{latest['Unemployment_Rate']:.1f}%",
+    f"{summary.loc['Unemployment_Rate', 'Change']:+.2f} pp",
+    delta_color="inverse"
+)
+
+col2.metric(
+    "Nonfarm Payrolls",
+    f"{latest['Nonfarm_Payrolls']/1000:.2f}M",
+    f"{summary.loc['Nonfarm_Payrolls', 'Change']:+,.0f}K"
+)
+
+col3.metric(
+    "Initial Claims",
+    f"{latest['Initial_Claims']:,.0f}",
+    f"{summary.loc['Initial_Claims', 'Change']:+,.0f}",
+    delta_color="inverse"
+)
+
+col4.metric(
+    "Continuing Claims",
+    f"{latest['Continuing_Claims']/1000000:.2f}M",
+    f"{summary.loc['Continuing_Claims', 'Change']:+,.0f}",
+    delta_color="inverse"
+)
+
+col5.metric(
+    "Job Openings",
+    f"{latest['Job_Openings']/1000:.2f}M",
+    f"{summary.loc['Job_Openings', 'Change']:+,.0f}K"
+)
+
+st.caption("Changes are relative to each indicator's previous available observation.")
+
+st.divider()
 
 # Create Interpretation column
 
