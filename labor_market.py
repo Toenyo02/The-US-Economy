@@ -145,8 +145,6 @@ col5.metric(
     f"{summary.loc['Job_Openings', 'Change']:+,.0f}K"
 )
 
-st.caption("Changes are relative to each indicator's previous available observation.")
-
 st.divider()
 
 # Create Interpretation column
