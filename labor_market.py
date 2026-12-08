@@ -98,6 +98,18 @@ summary ["Change"] = summary ["Change"].round(2)
 
 st.header("Labor Market Summary")
 
+latest_date = df.dropna(how="all").index.max()
+
+st.caption(
+    f"Latest available data: {latest_date:%B %Y} | "
+    f"Q{latest_date.quarter} {latest_date.year} | "
+    "Source: FRED"
+)
+
+st.caption(
+    "Reporting periods may vary by indicator."
+)
+
 col1, col2, col3, col4, col5 = st.columns(5)
 
 col1.metric(
