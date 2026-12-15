@@ -13,8 +13,8 @@ def overview():
     st.write(
         "This interactive dashboard examines the performance "
         "of the United States economy through four major areas." 
-        "We developed this dashboard with the help of Copilot"
-        "as this is our first for using Github and Streamlit."
+        "We developed this dashboard with the help of Copilot "
+        "as this is our first time using Github and Streamlit. "
     )
 
     st.divider()
