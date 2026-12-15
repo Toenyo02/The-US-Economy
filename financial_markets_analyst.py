@@ -474,7 +474,7 @@ fig.suptitle(
 )
 
 plt.tight_layout(rect=[0, 0, 1, 0.97])
-plt.show()
+st.pyplot(fig)
 
 # Last 30 calendar days
 recent = daily.loc[
@@ -505,7 +505,7 @@ ax.set_ylabel("Indexed Value (Start = 100)")
 ax.set_xlabel("Date")
 
 plt.tight_layout()
-plt.show()
+st.pyplot(fig)
 
 latest = daily.ffill().iloc[-1]
 
